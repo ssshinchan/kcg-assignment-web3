@@ -1,0 +1,1140 @@
+/* Global Responsive Styles for Mobile Adaptation */
+
+/* =========================================
+   Root Variables for Breakpoints
+   ========================================= */
+:root {
+  --mobile-breakpoint: 768px;
+  --tablet-breakpoint: 992px;
+  --desktop-breakpoint: 1200px;
+}
+
+/* =========================================
+   Base Mobile Styles
+   ========================================= */
+
+/* Ensure proper box sizing */
+* {
+  box-sizing: border-box;
+}
+
+/* Prevent horizontal scroll on page */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Keep media and embeds from pushing the layout wider than the viewport */
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+body {
+  overflow-wrap: break-word;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Tables scroll horizontally instead of squeezing columns - applied globally */
+.ant-table-wrapper {
+  width: 100%;
+}
+
+.ant-table-wrapper .ant-table-content {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ant-table-wrapper .ant-table-content > table {
+  min-width: 100%;
+}
+
+/* =========================================
+   ProLayout Mobile Styles
+   ========================================= */
+
+/* Mobile sidebar adjustments */
+@media screen and (max-width: 768px) {
+  /* Make ProLayout mobile-friendly */
+  .ant-pro-layout {
+    min-height: 100vh;
+  }
+
+  /* Ensure layout wrappers can shrink below their content width on mobile */
+  .ant-pro-layout,
+  .ant-pro-layout-content,
+  .ant-pro-grid-content,
+  .ant-pro-page-container,
+  .ant-pro-page-container-children-container,
+  .ant-pro-page-container-children-content,
+  .ant-pro-table,
+  .ant-pro-table-search,
+  .ant-pro-card,
+  .ant-table-wrapper {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .ant-pro-layout-content {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Header adjustments */
+  .ant-pro-layout .ant-pro-layout-header {
+    padding: 0 12px !important;
+  }
+
+  /* Logo area */
+  .ant-pro-layout .ant-pro-layout-logo {
+    padding: 0 8px !important;
+  }
+
+  /* Hide desktop-only actions on mobile */
+  .ant-pro-layout .ant-pro-layout-actions {
+    gap: 4px !important;
+  }
+
+  /* Content area padding */
+  .ant-pro-layout .ant-pro-layout-children-content-wrap {
+    padding: 8px !important;
+  }
+
+  .ant-pro-layout-content {
+    padding-inline: 0 !important;
+    overflow-x: hidden;
+  }
+
+  /* Mix mode layout menu adjustments */
+  .ant-pro-layout .ant-pro-layout-top-menu {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Header actions should not push the layout wider than the viewport */
+  .ant-pro-layout .ant-pro-layout-header-actions-item {
+    padding: 0 4px !important;
+  }
+}
+
+/* =========================================
+   ProTable Mobile Styles
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+  /* PageContainer padding and header on mobile */
+  .ant-pro-page-container-children-container {
+    padding-inline: 8px !important;
+    padding-block-end: 8px !important;
+  }
+
+  .ant-pro-page-container-children-content {
+    padding-block: 8px !important;
+  }
+
+  .ant-pro-page-container-warp-page-header {
+    padding-inline: 8px !important;
+  }
+
+  .ant-page-header {
+    padding: 8px !important;
+  }
+
+  .ant-page-header-heading {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ant-page-header-heading-title {
+    font-size: 16px !important;
+    white-space: normal;
+    max-width: 100%;
+  }
+
+  .ant-page-header-heading-left,
+  .ant-page-header-heading-extra {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* Search form - 垂直堆叠 */
+  .ant-pro-table .ant-pro-table-search {
+    padding: 12px !important;
+  }
+
+  .ant-pro-table .ant-pro-table-search .ant-pro-query-filter-row {
+    margin-inline: 0 !important;
+  }
+
+  .ant-pro-table .ant-pro-table-search .ant-form-item {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 8px !important;
+    flex-wrap: wrap !important;
+  }
+
+  .ant-pro-table .ant-pro-table-search .ant-form-item-label {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    text-align: left !important;
+    padding: 0 0 4px !important;
+  }
+
+  .ant-pro-table .ant-pro-table-search .ant-form-item-control {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+  }
+
+  .ant-pro-table .ant-pro-table-search .ant-form-item-control-input-content > * {
+    max-width: 100%;
+  }
+
+  .ant-pro-table .ant-pro-table-search .ant-col {
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    padding: 0 !important;
+  }
+
+  .ant-pro-table .ant-pro-table-search .ant-pro-query-filter-actions {
+    text-align: left !important;
+  }
+
+  .ant-pro-table .ant-pro-table-search .ant-pro-query-filter-actions .ant-form-item-label {
+    display: none !important;
+  }
+
+  .ant-pro-table .ant-pro-table-search .ant-pro-query-filter-actions .ant-form-item-control-input-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-start;
+  }
+
+  .ant-pro-table .ant-pro-table-search .ant-pro-table-search-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Toolbars */
+  .ant-pro-table .ant-pro-table-toolbar,
+  .ant-pro-table .ant-pro-table-list-toolbar {
+    flex-wrap: wrap;
+    padding: 8px !important;
+    gap: 8px;
+    max-width: 100%;
+  }
+
+  .ant-pro-table .ant-pro-table-toolbar-container,
+  .ant-pro-table .ant-pro-table-list-toolbar-container {
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .ant-pro-table .ant-pro-table-toolbar-left,
+  .ant-pro-table .ant-pro-table-list-toolbar-left {
+    flex-wrap: wrap;
+    gap: 4px;
+    width: 100%;
+    max-width: 100% !important;
+    margin-bottom: 8px !important;
+    overflow: visible !important;
+  }
+
+  .ant-pro-table .ant-pro-table-toolbar-right,
+  .ant-pro-table .ant-pro-table-list-toolbar-right {
+    width: 100%;
+    max-width: 100%;
+    justify-content: flex-start;
+    margin-top: 0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ant-pro-table .ant-pro-table-list-toolbar-right > div,
+  .ant-pro-table .ant-pro-table-list-toolbar-left > div {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .ant-pro-table .ant-pro-table-list-toolbar-left .ant-space,
+  .ant-pro-table .ant-pro-table-list-toolbar-right .ant-space,
+  .ant-pro-table .ant-btn {
+    max-width: 100%;
+  }
+
+  .ant-pro-table .ant-pro-table-list-toolbar-right .ant-space,
+  .ant-pro-table .ant-pro-table-list-toolbar-left .ant-space {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  /* Pagination */
+  .ant-pro-table .ant-pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px !important;
+  }
+}
+
+/* =========================================
+   Modal Mobile Styles
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+  /* Modal fullscreen-ish (use 100% so vertical scrollbar width is respected) */
+  .ant-modal {
+    max-width: calc(100% - 16px) !important;
+    margin: 0 auto !important;
+    top: 16px !important;
+    padding-bottom: 0 !important;
+  }
+
+  .ant-modal-content {
+    padding: 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow: hidden;
+  }
+
+  .ant-modal-header {
+    padding: 8px 0 !important;
+    flex: 0 0 auto;
+  }
+
+  .ant-modal-body {
+    padding: 12px 0 !important;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .ant-modal-footer {
+    padding: 8px 0 0 !important;
+    display: flex;
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+
+  .ant-modal-footer .ant-btn {
+    flex: 1;
+  }
+
+  /* ModalForm adjustments */
+  .ant-pro-modal-form .ant-pro-form {
+    padding: 0 !important;
+  }
+
+  .ant-pro-modal-form .ant-form-item,
+  .ant-pro-form-group .ant-form-item {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 12px !important;
+  }
+
+  /* Form groups stack vertically on mobile */
+  .ant-pro-form-group-container {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    row-gap: 0 !important;
+  }
+
+  .ant-pro-form-group-container > .ant-space-item {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline-end: 0 !important;
+  }
+
+  /* Form items full width */
+  .ant-pro-modal-form .ant-pro-form-group .ant-col {
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    padding: 0 !important;
+  }
+
+  .ant-pro-form .pro-field,
+  .pro-field,
+  .ant-pro-form .ant-form-item-control-input-content > .ant-input,
+  .ant-pro-form .ant-form-item-control-input-content > .ant-input-affix-wrapper,
+  .ant-pro-form .ant-form-item-control-input-content > .ant-input-number,
+  .ant-pro-form .ant-form-item-control-input-content > .ant-select,
+  .ant-pro-form .ant-form-item-control-input-content > .ant-picker,
+  .ant-pro-form .ant-form-item-control-input-content > .ant-tree-select,
+  .ant-pro-form .ant-form-item-control-input-content > .ant-cascader-picker {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .ant-pro-form .ant-pro-form-textarea,
+  .ant-pro-form .ant-pro-form-textarea textarea {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .ant-pro-modal-form .ant-form-item-label {
+    padding-bottom: 4px !important;
+  }
+
+  .ant-pro-modal-form .ant-form-item-label > label {
+    font-size: 13px;
+  }
+
+  /* Modal drawer for mobile */
+  .ant-drawer-content-wrapper {
+    max-width: 100% !important;
+  }
+
+  /* Give the ProLayout mobile navigation drawer enough width for menu labels */
+  .ant-drawer-content-wrapper:has(.ant-pro-sider) {
+    width: min(280px, 82vw) !important;
+  }
+
+  .ant-pro-sider.ant-layout-sider-below {
+    width: min(280px, 82vw) !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: 0 0 auto !important;
+  }
+}
+
+/* =========================================
+   ProCard Mobile Styles
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+  /* Card full width - but don't shrink ProTable cards below content width */
+  .ant-pro-card {
+    margin-bottom: 8px !important;
+    max-width: 100% !important;
+  }
+
+  .ant-pro-card-body {
+    padding: 12px !important;
+    max-width: 100% !important;
+    /* Only allow shrinking for non-table cards */
+    min-width: 0 !important;
+  }
+
+  /* Stack row-direction cards instead of squeezing them */
+  .ant-pro-card-body:not(.ant-pro-card-body-direction-column) {
+    flex-direction: column !important;
+  }
+
+  .ant-pro-card-body:not(.ant-pro-card-body-direction-column) > .ant-pro-card {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+  }
+
+  .ant-pro-card-body > .ant-divider-vertical {
+    display: none !important;
+  }
+
+  /* Card header */
+  .ant-pro-card-title {
+    font-size: 14px !important;
+  }
+
+  /* Card layout adjustments */
+  .ant-pro-card-col {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Gutter adjustments */
+  .ant-pro-card.ant-pro-card-gutter {
+    margin: 0 !important;
+  }
+
+  /* Dashboard/Profile card layouts */
+  .ant-pro-card .ant-pro-card {
+    margin: 0 0 8px 0 !important;
+  }
+}
+
+/* =========================================
+   Form Mobile Styles
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+  /* Form layout adjustments */
+  .ant-form-horizontal .ant-form-item {
+    flex-direction: column;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .ant-form-horizontal .ant-form-item-label {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 0 4px !important;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .ant-form-horizontal .ant-form-item-label > label {
+    height: auto;
+  }
+
+  .ant-form-horizontal .ant-form-item-control {
+    flex: 0 0 100% !important;
+    width: 100%;
+    max-width: 100% !important;
+    min-width: 0;
+  }
+
+  /* Form item spacing */
+  .ant-form-item {
+    margin-bottom: 12px !important;
+    max-width: 100%;
+  }
+
+  .ant-form-item-control,
+  .ant-form-item-control-input,
+  .ant-form-item-control-input-content {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Input/Select sizing */
+  .ant-input,
+  .ant-select-selector,
+  .ant-picker {
+    font-size: 14px !important;
+  }
+
+  .ant-input-number,
+  .ant-select,
+  .ant-picker,
+  .ant-cascader-picker {
+    max-width: 100%;
+  }
+
+  /* Button full width on mobile */
+  .ant-pro-form .ant-pro-form-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ant-pro-form .ant-pro-form-actions .ant-btn {
+    width: 100%;
+  }
+
+  /* Descriptions and tabs scroll instead of overflowing the page */
+  .ant-pro-descriptions,
+  .ant-descriptions {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .ant-descriptions-view {
+    overflow-x: auto !important;
+  }
+
+  .ant-pro-descriptions .ant-descriptions-row > th,
+  .ant-pro-descriptions .ant-descriptions-row > td {
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .ant-tabs {
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .ant-tabs-nav-wrap {
+    overflow-x: auto;
+  }
+
+  /* Statistic numbers should wrap instead of forcing horizontal scroll */
+  .ant-statistic-content {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: 20px !important;
+  }
+
+  /* Charts scale down to fit the card width */
+  .ant-pro-card canvas,
+  .ant-pro-card svg {
+    max-width: 100%;
+  }
+
+  /* Rich text editor fills the available modal width */
+  .ql-container,
+  .ql-toolbar,
+  .ql-snow {
+    max-width: 100% !important;
+  }
+}
+
+/* =========================================
+   Login Page Mobile Styles
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+  /* Login form container */
+  .ant-pro-form-login-page {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .ant-pro-form-login-page-left {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 16px !important;
+  }
+
+  .ant-pro-form-login-page-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 20px 16px !important;
+  }
+
+  .ant-pro-form-login-page-header {
+    flex-wrap: wrap;
+    height: auto !important;
+    line-height: 1.4 !important;
+    min-height: 0 !important;
+  }
+
+  .ant-pro-form-login-page-title {
+    font-size: 22px !important;
+    white-space: normal;
+  }
+
+  .ant-pro-form-login-page-main {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Captcha layout */
+  .ant-pro-form-login-page .ant-form-item-control-input-content {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   Tree Component Mobile Styles
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+  /* Tree container */
+  .ant-tree {
+    font-size: 13px;
+  }
+
+  .ant-tree .ant-tree-treenode {
+    padding: 2px 0 !important;
+  }
+
+  /* Tree switcher */
+  .ant-tree .ant-tree-switcher {
+    width: 20px !important;
+  }
+}
+
+/* =========================================
+   User Profile Page Mobile Styles
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+  /* Profile layout */
+  .ant-pro-card[style*="gutter"] > .ant-pro-card {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 8px !important;
+  }
+
+  /* Avatar upload */
+  .ant-upload.ant-upload-select-picture-circle {
+    width: 80px !important;
+    height: 80px !important;
+  }
+
+  /* Descriptions */
+  .ant-pro-descriptions {
+    font-size: 13px;
+  }
+
+  /* Tabs */
+  .ant-tabs-nav {
+    margin-bottom: 12px !important;
+  }
+
+  .ant-tabs-tab {
+    padding: 8px 0 !important;
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   Button Mobile Styles
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+  /* Smaller buttons */
+  .ant-btn-sm {
+    font-size: 12px;
+    padding: 0 6px;
+  }
+
+  /* Icon-only buttons - keep touch friendly */
+  .ant-btn-icon-only {
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  /* Button groups */
+  .ant-btn-group .ant-btn {
+    padding: 0 8px;
+  }
+
+  /* Dropdown trigger */
+  .ant-dropdown-trigger {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   Dropdown & Menu Mobile Styles
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+  /* Dropdown menu */
+  .ant-dropdown-menu {
+    min-width: auto !important;
+  }
+
+  .ant-dropdown-menu-item {
+    padding: 8px 12px !important;
+    font-size: 13px;
+  }
+
+  /* Submenu */
+  .ant-dropdown-menu-submenu-title {
+    padding: 8px 12px !important;
+  }
+}
+
+/* =========================================
+   Tag & Badge Mobile Styles
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+  /* Tags */
+  .ant-tag {
+    font-size: 11px;
+    padding: 0 4px;
+    line-height: 18px;
+  }
+
+  /* Switch */
+  .ant-switch {
+    min-width: 36px;
+  }
+
+  .ant-switch-inner {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   Pagination Mobile Styles
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+  .ant-pagination {
+    text-align: center;
+  }
+
+  .ant-pagination-item {
+    min-width: 28px;
+    height: 28px;
+    line-height: 26px;
+  }
+
+  .ant-pagination-options {
+    display: none !important;
+  }
+}
+
+/* =========================================
+   Message & Notification Mobile Styles
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+  /* Message */
+  .ant-message {
+    top: 8px !important;
+  }
+
+  .ant-message-notice-content {
+    padding: 8px 16px !important;
+  }
+
+  /* Notification */
+  .ant-notification {
+    max-width: calc(100vw - 16px) !important;
+    right: 8px !important;
+  }
+
+  .ant-notification-notice {
+    width: auto !important;
+    margin-inline-start: 0 !important;
+  }
+}
+
+/* =========================================
+   Upload Component Mobile Styles
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+  .ant-upload-drag {
+    padding: 16px !important;
+  }
+
+  .ant-upload-drag p.ant-upload-text {
+    font-size: 13px;
+  }
+
+  .ant-upload-drag p.ant-upload-hint {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   Utility Classes for Mobile
+   ========================================= */
+
+/* Hidden on mobile */
+@media screen and (max-width: 768px) {
+  .hide-on-mobile {
+    display: none !important;
+  }
+
+  .show-on-mobile {
+    display: block !important;
+  }
+}
+
+/* Hidden on desktop */
+@media screen and (min-width: 769px) {
+  .show-on-mobile {
+    display: none !important;
+  }
+
+  .hide-on-mobile {
+    display: block !important;
+  }
+}
+
+/* Pingpu spacing on mobile */
+@media screen and (max-width: 768px) {
+  .mobile-padding-8 {
+    padding: 8px !important;
+  }
+
+  .mobile-padding-12 {
+    padding: 12px !important;
+  }
+
+  .mobile-margin-bottom-8 {
+    margin-bottom: 8px !important;
+  }
+
+  .mobile-full-width {
+    width: 100% !important;
+  }
+}
+
+/* =========================================
+   ProFormTextArea width fix
+   ========================================= */
+@media screen and (max-width: 768px) {
+  .ant-pro-form .ant-pro-form-textarea {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* =========================================
+   Fix for Quill Editor on Mobile
+   ========================================= */
+@media screen and (max-width: 768px) {
+  .ql-container {
+    min-height: 120px;
+  }
+
+  .ql-editor {
+    min-height: 100px;
+    font-size: 13px;
+  }
+
+  .ql-toolbar {
+    padding: 4px !important;
+  }
+
+  .ql-toolbar button {
+    width: 24px;
+    height: 24px;
+    padding: 2px !important;
+  }
+}
+
+/* =========================================
+   Scrollbar Styles for Mobile
+   ========================================= */
+@media screen and (max-width: 768px) {
+  /* Horizontal scrollable tables: never squeeze columns, scroll instead */
+  .ant-table-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Limit table content width to viewport and enable horizontal scroll */
+  .ant-table-wrapper .ant-table-content,
+  .ant-table-wrapper .ant-table-body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Table itself can be wider than viewport */
+  .ant-table-wrapper .ant-table-content > table {
+    width: max-content !important;
+    min-width: 100%;
+    table-layout: auto !important;
+  }
+
+  .ant-table-wrapper .ant-table-thead > tr > th,
+  .ant-table-wrapper .ant-table-tbody > tr > td {
+    white-space: nowrap;
+    word-break: keep-all;
+  }
+
+  .ant-table-wrapper .ant-table-cell-ellipsis {
+    max-width: 220px;
+  }
+
+  .ant-table-wrapper .ant-table-content::-webkit-scrollbar,
+  .ant-table-wrapper .ant-table-body::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .ant-table-wrapper .ant-table-content::-webkit-scrollbar-thumb,
+  .ant-table-wrapper .ant-table-body::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 2px;
+  }
+
+  /* Expanded table rows should still fit the viewport */
+  .ant-table-wrapper .ant-table-expanded-row > td {
+    white-space: normal !important;
+  }
+
+  /* Table pagination wraps on small screens */
+  .ant-table-wrapper .ant-table-pagination.ant-pagination {
+    margin: 8px 0 !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 8px;
+  }
+
+  /* Vertical scroll containers */
+  .ant-pro-table-search::-webkit-scrollbar,
+  .ant-modal-body::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .ant-pro-table-search::-webkit-scrollbar-thumb,
+  .ant-modal-body::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 2px;
+  }
+}
+
+/* =========================================
+   Action Column Enhancements
+   ========================================= */
+@media screen and (max-width: 768px) {
+  /* Make action columns more compact */
+  .ant-table-cell:has(.ant-space) {
+    white-space: nowrap;
+  }
+
+  /* Mobile: collapse action buttons into "More" dropdown */
+  /* Hide individual Edit/Delete buttons when there's a More dropdown after them */
+  .ant-table-cell .ant-space {
+    flex-wrap: nowrap;
+  }
+  
+  /* On very small screens, hide button text and keep only icons + More dropdown */
+  @media screen and (max-width: 400px) {
+    /* Keep button icons visible but hide text */
+    .ant-table-cell .ant-btn-link {
+      padding: 0 4px !important;
+    }
+  }
+}
+
+/* =========================================
+   Safe Area for Mobile Devices
+   ========================================= */
+@supports (padding: env(safe-area-inset-bottom)) {
+  @media screen and (max-width: 768px) {
+    .ant-pro-layout .ant-pro-layout-children-content-wrap {
+      padding-bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+    }
+
+    body {
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+  }
+}
+
+/* =========================================
+   Touch Improvements
+   ========================================= */
+@media screen and (max-width: 768px) {
+  /* Better touch targets */
+  .ant-btn,
+  .ant-select-selector,
+  .ant-picker,
+  .ant-input {
+    min-height: 36px;
+  }
+
+  /* Larger checkbox/radio touch areas */
+  .ant-checkbox-wrapper,
+  .ant-radio-wrapper {
+    padding: 8px 0;
+  }
+
+  /* Better tap highlight */
+  .ant-btn:active {
+    opacity: 0.7;
+  }
+
+  /* Remove hover states on mobile */
+  .ant-btn:hover,
+  .ant-select-selector:hover,
+  .ant-picker:hover {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   Table Row Actions Mobile Layout
+   ========================================= */
+@media screen and (max-width: 768px) {
+  /* Keep row actions on one line while the table scrolls horizontally */
+  .ant-table-tbody > tr > td:last-child {
+    white-space: nowrap;
+  }
+
+  .ant-table-tbody > tr > td:last-child .ant-space {
+    flex-wrap: nowrap;
+  }
+}
+
+/* =========================================
+   Form Submit Actions
+   ========================================= */
+@media screen and (max-width: 768px) {
+  /* Make form submit buttons stack on mobile */
+  .ant-pro-modal-form .ant-pro-form-actions {
+    position: sticky;
+    bottom: 0;
+    background: var(--ant-modal-content-bg);
+    padding: 12px 0;
+    margin: 12px 0 -12px 0;
+    border-top: 1px solid var(--ant-border-color);
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .ant-pro-modal-form .ant-pro-form-actions .ant-btn {
+    flex: 1;
+  }
+}
+
+/* =========================================
+   Empty State Improvements
+   ========================================= */
+@media screen and (max-width: 768px) {
+  /* Skeleton/card header rows with space-between should wrap on narrow screens */
+  .ant-card .ant-space[style*="space-between"] {
+    flex-wrap: wrap !important;
+    max-width: 100% !important;
+  }
+
+  .ant-card .ant-space[style*="space-between"] > .ant-space-item {
+    max-width: 100% !important;
+  }
+
+  .ant-empty {
+    padding: 16px !important;
+  }
+
+  .ant-empty-description {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   Date Range Picker Mobile Styles
+   ========================================= */
+@media screen and (max-width: 768px) {
+  /* Keep the two-month range popup inside the viewport and allow swiping panels */
+  .ant-picker-dropdown-range {
+    left: 8px !important;
+    right: auto !important;
+    max-width: calc(100% - 16px);
+  }
+
+  .ant-picker-dropdown-range .ant-picker-panel-container {
+    max-width: 100%;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ant-picker-dropdown-range .ant-picker-panels {
+    width: max-content !important;
+  }
+
+  .ant-picker-dropdown-range .ant-picker-arrow {
+    display: none !important;
+  }
+}
+
+/* Login page: add spacing above the title/logo header */
+.ant-pro-form-login-page-header {
+  padding-block-start: 16px;
+}
+

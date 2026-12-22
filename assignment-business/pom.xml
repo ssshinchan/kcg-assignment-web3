@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>assignment</artifactId>
+        <groupId>edu.kcg.m25w7497</groupId>
+        <version>3.2.1</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>edu.kcg.m25w7497</groupId>
+
+    <artifactId>assignment-business</artifactId>
+
+    <description>
+        自定义开发业务代码模块demo，可用作测试、开发业务代码，与框架模块区分开，方便管理
+    </description>
+
+    <dependencies>
+
+        <dependency>
+            <groupId>edu.kcg.m25w7497</groupId>
+            <artifactId>assignment-framework</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>edu.kcg.m25w7497</groupId>
+            <artifactId>assignment-system</artifactId>
+        </dependency>
+
+    </dependencies>
+
+</project>

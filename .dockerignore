@@ -1,0 +1,34 @@
+# Git
+.git
+.gitignore
+
+# GitHub
+.github
+
+# IDE
+.idea
+*.iml
+.vscode
+
+# Node.js / Frontend
+frontend/node_modules
+frontend/.next
+frontend/out
+
+# Build outputs (will be rebuilt in Docker)
+**/target
+
+# Logs
+*.log
+
+# Documentation
+docs
+*.md
+LICENSE
+
+# Environment files (should be provided at runtime)
+.env
+.env.*
+
+# SQL files (not needed for runtime)
+sql
